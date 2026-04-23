@@ -1,32 +1,40 @@
-// UC4: Convert slot number (1–9) to row and column
-
-import java.util.Scanner;
+// UC5: Validate user move
 
 public class TicTacToe {
 
     public static void main(String[] args) {
 
-        int slot = getUserSlot(); // from UC3
+        char[][] board = {
+                {'-', '-', '-'},
+                {'-', '-', '-'},
+                {'-', '-', '-'}
+        };
 
-        int[] position = convertSlotToIndex(slot);
+        int row = 1;
+        int col = 1;
 
-        System.out.println("Row: " + position[0]);
-        System.out.println("Column: " + position[1]);
+        boolean isValid = isValidMove(board, row, col);
+
+        if (isValid) {
+            System.out.println("Move is valid");
+        } else {
+            System.out.println("Invalid move");
+        }
     }
 
-    // UC3 method (can reuse)
-    public static int getUserSlot() {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter slot (1-9): ");
-        return sc.nextInt();
-    }
+    // UC5 method
+    public static boolean isValidMove(char[][] board, int row, int col) {
+ 
+        // Boundary check 
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false ;  
+        }
 
-    // UC4 method (important)
-    public static int[] convertSlotToIndex(int slot) {
+        // Cell empty check
+        if (board[row][col] != '-') {
+            return false;
+        }
 
-        int row = (slot - 1) / 3;   // division
-        int col = (slot - 1) % 3;   // modulo
-
-        return new int[]{row, col};
+        return true;
     }
 }
