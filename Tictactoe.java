@@ -1,4 +1,4 @@
-// UC3: Accept User Slot Input (1–9)
+// UC4: Convert slot number (1–9) to row and column
 
 import java.util.Scanner;
 
@@ -6,18 +6,27 @@ public class TicTacToe {
 
     public static void main(String[] args) {
 
-        int slot = getUserSlot();  // method call
+        int slot = getUserSlot(); // from UC3
 
-        System.out.println("Selected Slot: " + slot);
+        int[] position = convertSlotToIndex(slot);
+
+        System.out.println("Row: " + position[0]);
+        System.out.println("Column: " + position[1]);
     }
 
-    // Method to read user input
+    // UC3 method (can reuse)
     public static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter slot (1-9): ");
+        return sc.nextInt();
+    }
 
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
+    // UC4 method (important)
+    public static int[] convertSlotToIndex(int slot) {
 
-        return slot; // return to main
+        int row = (slot - 1) / 3;   // division
+        int col = (slot - 1) % 3;   // modulo
+
+        return new int[]{row, col};
     }
 }
