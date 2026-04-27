@@ -1,4 +1,4 @@
-// UC5: Validate user move
+// UC6: Place move on board
 
 public class TicTacToe {
 
@@ -12,29 +12,28 @@ public class TicTacToe {
 
         int row = 1;
         int col = 1;
+        char symbol = 'X';
 
-        boolean isValid = isValidMove(board, row, col);
+        // Place move
+        placeMove(board, row, col, symbol);
 
-        if (isValid) {
-            System.out.println("Move is valid");
-        } else {
-            System.out.println("Invalid move");
-        }
+        // Print board
+        printBoard(board);
     }
 
-    // UC5 method
-    public static boolean isValidMove(char[][] board, int row, int col) {
- 
-        // Boundary check 
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false ;  
-        }
+    // UC6 method
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
 
-        // Cell empty check
-        if (board[row][col] != '-') {
-            return false;
+    // Utility method to display board
+    public static void printBoard(char[][] board) {
+        System.out.println("Board:");
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
-
-        return true;
     }
 }
