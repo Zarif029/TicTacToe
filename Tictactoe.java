@@ -1,37 +1,15 @@
-// UC9: Check winning condition
+// UC10: Detect draw condition
 
-public static boolean checkWin(char[][] board, char symbol) {
+public static boolean isDraw(char[][] board) {
 
-    // Check rows
+    // Check if any cell is empty
     for (int i = 0; i < 3; i++) {
-        if (board[i][0] == symbol &&
-                board[i][1] == symbol &&
-                board[i][2] == symbol) {
-            return true;
+        for (int j = 0; j < 3; j++) {
+            if (board[i][j] == '-') {
+                return false; // still moves left
+            }
         }
     }
 
-    // Check columns
-    for (int j = 0; j < 3; j++) {
-        if (board[0][j] == symbol &&
-                board[1][j] == symbol &&
-                board[2][j] == symbol) {
-            return true;
-        }
-    }
-
-    // Check diagonals
-    if (board[0][0] == symbol &&
-            board[1][1] == symbol &&
-            board[2][2] == symbol) {
-        return true;
-    }
-
-    if (board[0][2] == symbol &&
-            board[1][1] == symbol &&
-            board[2][0] == symbol) {
-        return true;
-    }
-
-    return false;
+    return true; // no empty cells → draw
 }
